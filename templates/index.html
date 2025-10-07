@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>機台模擬儀表板</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-5xl mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-4">機台模擬儀表板</h1>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 bg-white rounded-2xl shadow">
+                <div class="text-sm text-gray-500">溫度 In</div>
+                <div id="temp_in" class="text-3xl font-semibold">--</div>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow">
+                <div class="text-sm text-gray-500">溫度 Out</div>
+                <div id="temp_out" class="text-3xl font-semibold">--</div>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow">
+                <div class="text-sm text-gray-500">流量</div>
+                <div id="flow_rate" class="text-3xl font-semibold">--</div>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow">
+                <div class="text-sm text-gray-500">壓力 In</div>
+                <div id="pressure_in" class="text-3xl font-semibold">--</div>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow">
+                <div class="text-sm text-gray-500">壓力 Out</div>
+                <div id="pressure_out" class="text-3xl font-semibold">--</div>
+            </div>
+                <div class="p-4 bg-white rounded-2xl shadow">
+                <div class="text-sm text-gray-500">控制目標</div>
+            <div id="targets" class="text-lg">--</div>
+            </div>
+        </div>
+    <div class="mt-6 p-4 bg-white rounded-2xl shadow">
+        <h2 class="font-semibold mb-3">調整 Setpoints</h2>
+        <form id="controlForm" class="flex flex-col md:flex-row gap-3 items-end">
+            <label class="flex flex-col">
+                <span class="text-sm text-gray-500">Temp Out (°C)</span>
+                <input type="number" step="0.1" min="10" max="35" id="sp_temp" class="border rounded px-2 py-1" />
+            </label>
+            <label class="flex flex-col">
+                <span class="text-sm text-gray-500">Flow Rate</span>
+                <input type="number" step="0.1" min="0" max="100" id="sp_flow" class="border rounded px-2 py-1" />
+            </label>
+            <button class="px-4 py-2 rounded-xl bg-black text-white" type="submit">送出</button>
+        </form>
+        <div id="msg" class="text-sm text-gray-600 mt-2"></div>
+    </div>
+</div>
+
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
